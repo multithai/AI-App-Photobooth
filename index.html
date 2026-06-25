@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Light Photobooth · สร้างรูปแสงออร่า</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>✨ Aura Light Photobooth</h1>
+      <p class="subtitle">สร้างรูปแสงออร่าหลากสี — อัปโหลดรูป เลือกสี แล้วดาวน์โหลดได้ทันที</p>
+    </header>
+
+    <main class="layout">
+      <!-- ซ้าย: ตัวอย่างรูป -->
+      <section class="stage">
+        <div id="dropzone" class="dropzone">
+          <div class="dropzone-inner">
+            <div class="dropzone-icon">🖼️</div>
+            <p class="dropzone-title">ลากรูปมาวาง หรือคลิกเพื่อเลือกรูป</p>
+            <p class="dropzone-hint">รองรับ JPG / PNG · ประมวลผลในเครื่อง ไม่อัปโหลดขึ้นเซิร์ฟเวอร์</p>
+          </div>
+        </div>
+        <canvas id="canvas" class="preview" hidden></canvas>
+        <input type="file" id="fileInput" accept="image/*" hidden />
+      </section>
+
+      <!-- ขวา: แผงควบคุม -->
+      <aside class="panel">
+        <div class="panel-block">
+          <label class="panel-label">เลือกสีแสงออร่า</label>
+          <div id="swatches" class="swatches"></div>
+        </div>
+
+        <div class="panel-block">
+          <div class="slider-row">
+            <label for="intensity">ความเข้มแสง</label>
+            <span class="slider-val" id="intensityVal">70%</span>
+          </div>
+          <input type="range" id="intensity" min="0" max="100" value="70" />
+        </div>
+
+        <div class="panel-block">
+          <div class="slider-row">
+            <label for="bloom">ฟุ้ง / เรืองแสง (Bloom)</label>
+            <span class="slider-val" id="bloomVal">55%</span>
+          </div>
+          <input type="range" id="bloom" min="0" max="100" value="55" />
+        </div>
+
+        <div class="panel-block">
+          <div class="slider-row">
+            <label for="vignette">ขอบมืด (Vignette)</label>
+            <span class="slider-val" id="vignetteVal">45%</span>
+          </div>
+          <input type="range" id="vignette" min="0" max="100" value="45" />
+        </div>
+
+        <div class="panel-block">
+          <label class="panel-label">ตำแหน่งจุดศูนย์กลางแสง</label>
+          <div class="pos-grid" id="posGrid">
+            <button data-x="0.25" data-y="0.30" title="บนซ้าย">↖</button>
+            <button data-x="0.50" data-y="0.28" class="active" title="บนกลาง">↑</button>
+            <button data-x="0.75" data-y="0.30" title="บนขวา">↗</button>
+            <button data-x="0.25" data-y="0.50" title="กลางซ้าย">←</button>
+            <button data-x="0.50" data-y="0.50" title="กลาง">•</button>
+            <button data-x="0.75" data-y="0.50" title="กลางขวา">→</button>
+            <button data-x="0.25" data-y="0.72" title="ล่างซ้าย">↙</button>
+            <button data-x="0.50" data-y="0.72" title="ล่างกลาง">↓</button>
+            <button data-x="0.75" data-y="0.72" title="ล่างขวา">↘</button>
+          </div>
+        </div>
+
+        <div class="panel-actions">
+          <button id="resetBtn" class="btn btn-ghost">รีเซ็ต</button>
+          <button id="downloadBtn" class="btn btn-primary" disabled>⬇ ดาวน์โหลด</button>
+        </div>
+        <button id="changeBtn" class="btn btn-link" hidden>เปลี่ยนรูป</button>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      ประมวลผลทั้งหมดในเบราว์เซอร์ของคุณ · รูปจะไม่ถูกส่งออกไปไหน
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
